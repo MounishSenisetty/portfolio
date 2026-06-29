@@ -1,28 +1,43 @@
 # 🚀 Mounish Senisetty - Portfolio Website
 
-A modern, sleek, and highly interactive portfolio website showcasing AI engineering expertise, full-stack development skills, and research contributions. Built with TypeScript, featuring smooth animations, dark theme, and Vercel deployment ready.
+A modern, sleek, and highly interactive portfolio website showcasing AI engineering expertise, full-stack development skills, and research contributions. Built as a **data-driven, zero-dependency TypeScript app** using the latest web-platform features — installable as a PWA and Vercel-ready.
 
 ## ✨ Features
 
-- **Modern Dark Design** - Sleek dark theme with vibrant gradient accents
-- **Smooth Animations** - Engaging entrance animations and interactive hover effects
-- **Responsive Design** - Fully responsive on mobile, tablet, and desktop
-- **Fast Performance** - Optimized and minified for rapid loading
-- **SEO Friendly** - Meta tags and semantic HTML for better search engine visibility
-- **Production Ready** - Vercel deployment configuration included
-- **Interactive Elements** - Glassmorphism cards, gradient text, and smooth transitions
+### Advanced / latest web-platform features
+- **⌨️ Command Palette** — `⌘K` / `Ctrl+K` opens a fuzzy-searchable palette to jump to any section, link, or action with full keyboard navigation
+- **🎨 Light / Dark theme** — persisted in `localStorage`, respects `prefers-color-scheme`, no flash of incorrect theme, and animated with the **View Transitions API**
+- **✨ Animated constellation background** — lightweight `<canvas>` particle network (auto-disabled under `prefers-reduced-motion`)
+- **📊 Count-up KPIs** — numbers animate when scrolled into view via `IntersectionObserver`
+- **🧭 Scrollspy nav + scroll-progress bar + back-to-top** — live section highlighting as you scroll
+- **🖱️ 3D tilt + pointer spotlight** — project cards react to the cursor
+- **🔍 Project filtering** — filter featured work by category tag
+- **⌨️ Typewriter hero** — cycles through roles
+- **📱 PWA** — installable with offline support via a service worker + web app manifest
+- **♿ A11y & SEO** — JSON-LD structured data, semantic landmarks, skip link, `noscript` fallback, reduced-motion support
+
+### Foundations
+- **Data-driven** — all content lives in typed arrays in `portfolio.ts`; the DOM is generated from a single source of truth (no duplicated markup)
+- **Modern CSS** — `color-mix()`, `@property` animated gradients, custom-property theming, fluid `clamp()` typography, glassmorphism
+- **Responsive** — mobile-first, fully responsive across devices
+- **Fast** — vanilla TS, minified, ~7 KB gzipped JS
 
 ## 📁 Project Structure
 
 ```
-├── portfolio.ts        # Main portfolio component with all styles and markup
-├── index.html          # HTML entry point
-├── package.json        # Project dependencies and scripts
-├── vite.config.ts      # Vite build configuration
-├── tsconfig.json       # TypeScript configuration
-├── vercel.json         # Vercel deployment config
-├── .gitignore          # Git ignore patterns
-└── README.md           # This file
+├── portfolio.ts            # Data + app: content model, render & all interactive features
+├── styles.css              # Modern CSS (imported & bundled by Vite)
+├── index.html              # Minimal shell: SEO meta, JSON-LD, no-FOUC theme init
+├── public/
+│   ├── manifest.webmanifest  # PWA manifest
+│   ├── sw.js                 # Offline service worker
+│   └── icon.svg              # App icon / favicon
+├── package.json            # Project dependencies and scripts
+├── vite.config.ts          # Vite build configuration
+├── tsconfig.json           # TypeScript configuration
+├── vercel.json             # Vercel deployment config
+├── .gitignore              # Git ignore patterns
+└── README.md               # This file
 ```
 
 ## 🛠️ Tech Stack
@@ -106,16 +121,16 @@ Vercel will automatically:
 
 ### Update Personal Information
 
-Edit `portfolio.ts` to customize:
+All content is data-driven. Edit the typed arrays at the top of `portfolio.ts`:
 
-- **Name and Title** - Update the h1 tag in the hero section
-- **Introduction** - Modify the `.intro` paragraph
-- **KPIs** - Change CGPA, rankings, and metrics
-- **Links** - Update email and social profile URLs
-- **Skills** - Add/remove skill chips
-- **Projects** - Update project descriptions and details
-- **Education** - Modify education entries
-- **Achievements** - Update achievements and awards
+- **`NAME` / `ROLES`** - Name and the roles cycled by the typewriter
+- **`KPIS`** - CGPA, rankings, and animated metrics
+- **`SOCIALS`** - Email and social profile links (also feed the command palette)
+- **`SKILLS` / `EXPERTISE`** - Skill groups and core-expertise chips
+- **`PROJECTS`** - Project details and filter tags
+- **`EDUCATION` / `RESEARCH` / `ACHIEVEMENTS`** - Background sections
+
+The DOM is generated from these — there is no duplicated markup to keep in sync.
 
 ### Customize Colors
 
